@@ -8,4 +8,8 @@ contract BagelToken is ERC20, Ownable {
     constructor() ERC20("Bagel Token", "BT") Ownable(msg.sender) {
         _mint(msg.sender, 1000 ether);
     }
+
+    function mint(address to, uint256 amount) external onlyOwner {
+        _mint(to, amount);
+    }
 }
